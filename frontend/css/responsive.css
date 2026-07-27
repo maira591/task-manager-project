@@ -1,0 +1,420 @@
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .modal {
+    width: 560px;
+  }
+}
+
+@media (max-width: 900px) {
+  .modal {
+    width: 90vw;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+    overflow: hidden;
+  }
+
+  .sidebar-logo span,
+  .nav-label,
+  .sidebar-footer .user-info div,
+  .sidebar-footer .btn-logout-desktop {
+    display: none;
+  }
+
+  .btn-logout-mobile {
+    display: inline-flex;
+  }
+
+  .sidebar-logo {
+    justify-content: center;
+    padding: 20px 0;
+  }
+
+  .sidebar-nav {
+    padding: 12px 8px;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .nav-link .nav-icon {
+    font-size: 20px;
+    margin: 0;
+  }
+
+  .sidebar-footer {
+    padding: 12px 8px;
+  }
+
+  .user-info {
+    justify-content: center;
+  }
+
+  .user-avatar {
+    margin: 0;
+  }
+
+  .main-content {
+    margin-left: 60px;
+  }
+
+  .section {
+    padding: 20px 16px;
+  }
+
+  .topbar {
+    padding: 14px 16px;
+  }
+
+  .page-title {
+    font-size: 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .tasks-toolbar {
+    flex-direction: column;
+  }
+
+  .search-wrapper {
+    max-width: 100%;
+  }
+
+  .filters-bar {
+    flex-direction: column;
+  }
+
+  .filters-bar select {
+    width: 100%;
+  }
+
+  .task-card {
+    flex-wrap: wrap;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 8px;
+    border-top: 1px solid var(--gray-100);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 52px;
+  }
+
+  .main-content {
+    margin-left: 52px;
+  }
+
+  .section {
+    padding: 16px 12px;
+  }
+
+  .topbar {
+    padding: 12px 14px;
+  }
+
+  .nav-link {
+    padding: 10px 8px;
+  }
+
+  .nav-link .nav-icon {
+    font-size: 17px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-number {
+    font-size: 22px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-header h3 {
+    font-size: 16px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .editor-content {
+    min-height: 90px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .editor-toolbar {
+    gap: 4px;
+  }
+
+  .editor-toolbar button {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .task-card {
+    padding: 14px;
+  }
+
+  .category-card {
+    padding: 14px;
+  }
+
+  .login-card {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: 48px;
+  }
+
+  .main-content {
+    margin-left: 48px;
+  }
+
+  .section {
+    padding: 12px 10px;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .page-title {
+    font-size: 16px;
+  }
+
+  .nav-link {
+    padding: 8px 6px;
+  }
+
+  .nav-link .nav-icon {
+    font-size: 16px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .stat-card {
+    padding: 12px 10px;
+  }
+
+  .stat-number {
+    font-size: 20px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+  }
+
+  .login-logo h1 {
+    font-size: 22px;
+  }
+
+  .login-wrapper {
+    padding: 12px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+
+  .modal-header {
+    padding: 12px 14px;
+  }
+
+  .modal-header h3 {
+    font-size: 15px;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 9px 10px;
+    font-size: 13px;
+  }
+
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .bell-btn {
+    font-size: 18px;
+    padding: 4px 6px;
+  }
+
+  .bell-badge {
+    font-size: 9px;
+    min-width: 16px;
+    height: 16px;
+  }
+
+  .reminder-counter {
+    font-size: 11px;
+  }
+
+  .reminder-counter.has-items {
+    font-size: 11px;
+  }
+
+  .editor-toolbar {
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .editor-toolbar button {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .editor-content {
+    min-height: 80px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .task-card {
+    padding: 10px 12px;
+  }
+
+  .task-title {
+    font-size: 14px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+  }
+
+  .task-meta {
+    gap: 4px;
+  }
+
+  .category-card {
+    padding: 12px;
+  }
+
+  .category-name {
+    font-size: 13px;
+  }
+
+  .reminder-counter {
+    display: none;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 8px 16px;
+  }
+
+  .btn-sm {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sidebar {
+    width: 42px;
+  }
+
+  .main-content {
+    margin-left: 42px;
+  }
+
+  .section {
+    padding: 10px 8px;
+  }
+
+  .nav-link {
+    padding: 6px 4px;
+  }
+
+  .nav-link .nav-icon {
+    font-size: 14px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-header h3 {
+    font-size: 14px;
+  }
+
+  .modal-body {
+    padding: 10px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 12px;
+    padding: 8px;
+  }
+}

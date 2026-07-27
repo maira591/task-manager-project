@@ -4,40 +4,75 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>TaskManager - Sistema de Gestión de Tareas</title>
+  <link rel="stylesheet" href="css/variables.css"/>
+  <link rel="stylesheet" href="css/reset.css"/>
+  <link rel="stylesheet" href="css/layout.css"/>
+  <link rel="stylesheet" href="css/components.css"/>
+  <link rel="stylesheet" href="css/forms.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
   <link rel="stylesheet" href="css/styles.css"/>
 </head>
 <body>
 
-<!-- ===== MÓDULO LOGIN ===== -->
-<div id="loginPage" class="page active">
+<div id="loginPage" class="page">
   <div class="login-wrapper">
     <div class="login-card">
-      <div class="login-logo">
-        <div class="logo-icon">✓</div>
-        <h1>TaskManager</h1>
-        <p>Sistema de Gestión de Tareas</p>
-      </div>
-      <div class="login-form">
-        <div class="form-group">
-          <label>Correo electrónico</label>
-          <input type="email" id="loginEmail" placeholder="maira@taskmanager.com" />
+
+      <div id="loginFormCard">
+        <div class="login-logo">
+          <div class="logo-icon">✓</div>
+          <h1>TaskManager</h1>
+          <p>Sistema de Gestión de Tareas</p>
         </div>
-        <div class="form-group">
-          <label>Contraseña</label>
-          <input type="password" id="loginPassword" placeholder="••••••••" />
-        </div>
-        <div id="loginError" class="error-msg" style="display:none;">Credenciales incorrectas. Intente de nuevo.</div>
-        <button id="loginButton" class="btn btn-primary btn-full">Iniciar Sesión</button>
-        <p class="login-hint">Demo: maira@taskmanager.com / 1234</p>
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="loginEmail" placeholder="correo@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="loginPassword" placeholder="••••••••" required />
+          </div>
+          <div id="loginError" class="error-msg" style="display:none;"></div>
+          <button type="submit" id="loginButton" class="btn btn-primary btn-full">Iniciar Sesión</button>
+          <p class="login-hint">¿No tienes cuenta? <a href="#" id="showRegister" style="color:#4F46E5;font-weight:600;">Regístrate aquí</a></p>
+        </form>
       </div>
+
+      <div id="registerFormCard" style="display:none;">
+        <div class="login-logo">
+          <div class="logo-icon">✓</div>
+          <h1>Crear Cuenta</h1>
+          <p>Regístrate en TaskManager</p>
+        </div>
+        <form id="registerForm" class="login-form">
+          <div class="form-group">
+            <label>Nombre completo</label>
+            <input type="text" id="regName" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="regEmail" placeholder="correo@ejemplo.com" required />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" id="regPassword" placeholder="Mínimo 4 caracteres" required />
+          </div>
+          <div class="form-group">
+            <label>Confirmar contraseña</label>
+            <input type="password" id="regConfirmPassword" placeholder="Repite la contraseña" required />
+          </div>
+          <div id="registerError" class="error-msg" style="display:none;"></div>
+          <button type="submit" id="registerButton" class="btn btn-primary btn-full">Crear Cuenta</button>
+          <p class="login-hint">¿Ya tienes cuenta? <a href="#" id="showLogin" style="color:#4F46E5;font-weight:600;">Inicia sesión</a></p>
+        </form>
+      </div>
+
     </div>
   </div>
 </div>
 
-<!-- ===== MÓDULO DASHBOARD + TAREAS ===== -->
 <div id="appPage" class="page">
-
-  <!-- Sidebar -->
   <div class="sidebar">
     <div class="sidebar-logo">
       <div class="logo-icon-sm">✓</div>
@@ -45,34 +80,39 @@
     </div>
     <nav class="sidebar-nav">
       <a class="nav-link active" data-section="dashboard">
-        <span class="nav-icon">📊</span> Dashboard
+        <span class="nav-icon">📊</span><span class="nav-label"> Inicio</span>
       </a>
-      <a class="nav-link" data-section="tareas">
-        <span class="nav-icon">📋</span> Mis Tareas
+      <a class="nav-link" data-section="tasks">
+        <span class="nav-icon">📋</span><span class="nav-label"> Mis Tareas</span>
       </a>
-      <a class="nav-link" data-section="nueva">
-        <span class="nav-icon">➕</span> Nueva Tarea
+      <a class="nav-link" data-section="categories">
+        <span class="nav-icon">🏷️</span><span class="nav-label"> Categorías</span>
       </a>
+
     </nav>
     <div class="sidebar-footer">
       <div class="user-info">
-        <div class="user-avatar">MS</div>
+        <div class="user-avatar" id="userAvatar">U</div>
         <div>
-          <div class="user-name" id="sidebarUser">Maira Cano.</div>
-          <div class="user-role">Estudiante ADSO</div>
+          <div class="user-name" id="sidebarUser">Usuario</div>
+          <div class="user-role">TaskManager</div>
         </div>
       </div>
-      <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+      <button class="btn-logout btn-logout-desktop">Cerrar sesión</button>
     </div>
   </div>
 
-  <!-- Main content -->
   <div class="main-content">
-
-    <!-- Topbar -->
     <div class="topbar">
-      <h2 class="page-title" id="pageTitle">Dashboard</h2>
-      <div class="topbar-date" id="topbarDate"></div>
+      <h2 class="page-title" id="pageTitle">Inicio</h2>
+      <div class="topbar-right">
+        <button class="btn-logout btn-logout-mobile" title="Cerrar sesión">🚪</button>
+        <button class="bell-btn" id="bellBtn" title="Tareas próximas a vencer">
+          🔔
+          <span class="bell-badge" id="bellBadge" style="display:none">0</span>
+        </button>
+        <span class="reminder-counter" id="reminderCounter"></span>
+      </div>
     </div>
 
     <!-- SECCIÓN DASHBOARD -->
@@ -99,36 +139,25 @@
           <div class="stat-icon">✅</div>
         </div>
       </div>
-
       <div class="dashboard-grid">
         <div class="card">
           <div class="card-header">Distribución por Categoría</div>
           <div class="card-body">
-            <div class="category-bar">
-              <div class="cat-item">
-                <div class="cat-label"><span class="dot dot-blue"></span>Académicas</div>
-                <div class="cat-bar-wrap"><div class="cat-bar cat-bar-blue" id="barAcademica"></div></div>
-                <span id="numAcademica">0</span>
-              </div>
-              <div class="cat-item">
-                <div class="cat-label"><span class="dot dot-green"></span>Personales</div>
-                <div class="cat-bar-wrap"><div class="cat-bar cat-bar-green" id="barPersonal"></div></div>
-                <span id="numPersonal">0</span>
-              </div>
+            <div class="category-bar" id="categoryDistribution">
+              <div style="color:#9CA3AF;text-align:center;padding:20px;">Carga datos...</div>
             </div>
           </div>
         </div>
-
         <div class="card">
           <div class="card-header">Resumen Rápido</div>
           <div class="card-body">
             <div class="summary-item">
-              <span>Tareas para hoy</span>
-              <span class="badge badge-warning" id="summaryToday">—</span>
-            </div>
-            <div class="summary-item">
               <span>Alta prioridad</span>
               <span class="badge badge-danger" id="summaryHigh">—</span>
+            </div>
+            <div class="summary-item">
+              <span>Pendientes</span>
+              <span class="badge badge-warning" id="summaryToday">—</span>
             </div>
             <div class="summary-item">
               <span>% Completado</span>
@@ -140,59 +169,63 @@
     </div>
 
     <!-- SECCIÓN TAREAS -->
-    <div id="sectionTareas" class="section">
+    <div id="sectionTasks" class="section">
+      <div class="tasks-toolbar">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchTask" class="search-input" placeholder="Buscar tareas por título, categoría, prioridad..." />
+          <button class="search-clear" id="searchClear">✕</button>
+        </div>
+        <button class="btn btn-primary" id="openCreateTaskBtn">➕ Nueva Tarea</button>
+      </div>
       <div class="filters-bar">
-        <select id="filterEstado" onchange="filterTasks()">
+        <select id="filterEstado">
           <option value="">Todos los estados</option>
-          <option value="pendiente">Pendiente</option>
-          <option value="en progreso">En Progreso</option>
-          <option value="completada">Completada</option>
+          <option value="pending">Pendiente</option>
+          <option value="in-progress">En Progreso</option>
+          <option value="completed">Completada</option>
         </select>
-        <select id="filterCategoria" onchange="filterTasks()">
+        <select id="filterCategoria">
           <option value="">Todas las categorías</option>
-          <option value="academica">Académica</option>
-          <option value="personal">Personal</option>
+        </select>
+        <select id="filterPrioridad">
+          <option value="">Todas las prioridades</option>
+          <option value="low">Baja</option>
+          <option value="medium">Media</option>
+          <option value="high">Alta</option>
         </select>
       </div>
       <div id="tasksList" class="tasks-list"></div>
     </div>
 
-    <!-- SECCIÓN NUEVA TAREA -->
-    <div id="sectionNueva" class="section">
-      <div class="card form-card">
-        <div class="card-header">Crear Nueva Tarea</div>
-        <div class="card-body">
-          <div class="form-row">
-            <div class="form-group">
-              <label>Título de la tarea *</label>
-              <input type="text" id="newTitle" placeholder="Ej: Estudiar para el examen" />
-            </div>
+    <!-- SECCIÓN CATEGORÍAS -->
+    <div id="sectionCategories" class="section">
+      <div class="categories-layout">
+        <div class="card form-card">
+          <div class="card-header">Crear Categoría</div>
+          <div class="card-body">
+            <form id="categoryForm">
+              <div class="form-group">
+                <label>Nombre de la categoría</label>
+                <input type="text" id="catName" placeholder="Ej: Trabajo, Estudio, Personal" />
+              </div>
+              <div class="form-group">
+                <label>Color (HEX)</label>
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <input type="color" id="catColor" value="#4A90D9" style="width:50px;height:50px;padding:4px;border:2px solid #E5E7EB;border-radius:8px;cursor:pointer;" />
+                  <input type="text" id="catColorHex" value="#4A90D9" maxlength="7" style="flex:1;" placeholder="#4A90D9" />
+                </div>
+              </div>
+              <div id="catFormMsg" class="form-msg" style="display:none;"></div>
+              <button type="submit" class="btn btn-primary">Guardar Categoría</button>
+            </form>
           </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Descripción</label>
-              <textarea id="newDesc" placeholder="Detalles de la tarea..."></textarea>
-            </div>
+        </div>
+        <div class="card" style="flex:1;">
+          <div class="card-header">Mis Categorías</div>
+          <div class="card-body">
+            <div id="categoriesList"></div>
           </div>
-          <div class="form-row two-col">
-            <div class="form-group">
-              <label>Categoría</label>
-              <select id="newCategoria">
-                <option value="personal">Personal</option>
-                <option value="academica">Académica</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Prioridad</label>
-              <select id="newPrioridad">
-                <option value="baja">Baja</option>
-                <option value="media">Media</option>
-                <option value="alta">Alta</option>
-              </select>
-            </div>
-          </div>
-          <div id="formMsg" class="form-msg" style="display:none;"></div>
-          <button class="btn btn-primary" onclick="createTask()">Guardar Tarea</button>
         </div>
       </div>
     </div>
@@ -200,12 +233,12 @@
   </div>
 </div>
 
-<!-- Modal de edición -->
+<!-- Modal de edición de tarea -->
 <div id="editModal" class="modal-overlay" style="display:none;">
   <div class="modal">
     <div class="modal-header">
       <h3>Editar Tarea</h3>
-      <button class="modal-close" onclick="closeModal()">✕</button>
+      <button class="modal-close">✕</button>
     </div>
     <div class="modal-body">
       <input type="hidden" id="editId" />
@@ -215,27 +248,132 @@
       </div>
       <div class="form-group">
         <label>Descripción</label>
-        <textarea id="editDesc"></textarea>
+        <div class="editor-wrap" id="editEditor">
+          <div class="editor-toolbar">
+            <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+            <button type="button" data-cmd="italic" title="Itálica"><i>I</i></button>
+            <button type="button" data-cmd="insertUnorderedList" title="Lista con viñetas">•≡</button>
+            <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1≡</button>
+          </div>
+          <div class="editor-content" contenteditable="true" data-placeholder="Detalles de la tarea..."></div>
+        </div>
       </div>
       <div class="form-row two-col">
         <div class="form-group">
-          <label>Estado</label>
-          <select id="editEstado">
-            <option value="pendiente">Pendiente</option>
-            <option value="en progreso">En Progreso</option>
-            <option value="completada">Completada</option>
-          </select>
+          <label>Categoría</label>
+          <select id="editCategory"></select>
         </div>
         <div class="form-group">
-          <label>Prioridad</label>
-          <select id="editPrioridad">
-            <option value="baja">Baja</option>
-            <option value="media">Media</option>
-            <option value="alta">Alta</option>
+          <label>Estado</label>
+          <select id="editStatus">
+            <option value="pending">Pendiente</option>
+            <option value="in-progress">En Progreso</option>
+            <option value="completed">Completada</option>
           </select>
         </div>
       </div>
-      <button class="btn btn-primary" onclick="saveEdit()">Guardar cambios</button>
+      <div class="form-row two-col">
+        <div class="form-group">
+          <label>Prioridad</label>
+          <select id="editPriority">
+            <option value="low">Baja</option>
+            <option value="medium">Media</option>
+            <option value="high">Alta</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Fecha vencimiento</label>
+          <input type="date" id="editDueDate" />
+        </div>
+      </div>
+      <button class="btn btn-primary" id="editSaveBtn">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de creación de tarea -->
+<div id="createModal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Crear Nueva Tarea</h3>
+      <button class="modal-close" id="createModalClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="taskForm">
+        <div class="form-group">
+          <label>Título de la tarea *</label>
+          <input type="text" id="newTitle" placeholder="Ej: Estudiar para el examen" required />
+        </div>
+        <div class="form-group">
+          <label>Descripción</label>
+          <div class="editor-wrap" id="createEditor">
+            <div class="editor-toolbar">
+              <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+              <button type="button" data-cmd="italic" title="Itálica"><i>I</i></button>
+              <button type="button" data-cmd="insertUnorderedList" title="Lista con viñetas">•≡</button>
+              <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1≡</button>
+            </div>
+            <div class="editor-content" contenteditable="true" data-placeholder="Detalles de la tarea..."></div>
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="form-group">
+            <label>Categoría *</label>
+            <select id="newCategory" required>
+              <option value="">Selecciona una categoría</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Prioridad</label>
+            <select id="newPriority">
+              <option value="low">Baja</option>
+              <option value="medium" selected>Media</option>
+              <option value="high">Alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Fecha de vencimiento</label>
+          <input type="date" id="newDueDate" />
+        </div>
+        <div id="formMsg" class="form-msg" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary btn-full">Guardar Tarea</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de edición de categoría -->
+<div id="editCatModal" class="modal-overlay" style="display:none;">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Editar Categoría</h3>
+      <button class="modal-close" id="editCatClose">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editCatId" />
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" id="editCatName" />
+      </div>
+      <div class="form-group">
+        <label>Color</label>
+        <input type="color" id="editCatColor" style="width:100%;height:50px;padding:4px;border:2px solid #E5E7EB;border-radius:8px;cursor:pointer;" />
+      </div>
+      <button class="btn btn-primary" id="editCatSaveBtn">Guardar cambios</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de recordatorios -->
+<div id="remindersModal" class="modal-overlay" style="display:none;">
+  <div class="modal modal-reminders">
+    <div class="modal-header">
+      <h3>🔔 Tareas que vencen hoy</h3>
+      <button class="modal-close" id="remindersClose">✕</button>
+    </div>
+    <div class="modal-body" id="remindersBody">
+      <p style="color:var(--gray-400);text-align:center;padding:20px;">Cargando...</p>
     </div>
   </div>
 </div>
