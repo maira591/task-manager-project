@@ -41,4 +41,12 @@ const login = ({ email, password }) => {
   };
 };
 
-module.exports = { register, login };
+const getProfile = (id) => {
+  const user = userModel.findById(id);
+  if (!user) {
+    throw new Error('Usuario no encontrado');
+  }
+  return user;
+};
+
+module.exports = { register, login, getProfile };

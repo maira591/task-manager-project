@@ -19,4 +19,13 @@ const login = (req, res) => {
   }
 };
 
-module.exports = { register, login };
+const profile = (req, res) => {
+  try {
+    const user = authService.getProfile(req.user.id);
+    return successResponse(res, user);
+  } catch (error) {
+    return errorResponse(res, error.message, 404);
+  }
+};
+
+module.exports = { register, login, profile };
